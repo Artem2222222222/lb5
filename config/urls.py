@@ -23,8 +23,7 @@ from django.urls import include, path
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("employees.urls")),
-    # Строка включена в части 8: раскомментировать, когда появится catalog/api.py.
-    # path("api/catalog/", include("catalog.api")),
+    path("api/catalog/", include("catalog.api")),
     path("accounts/", include("accounts.urls")),
     path("accounts/", include("django.contrib.auth.urls")),
     # Витрина — главная страница сайта, поэтому она стоит последней.

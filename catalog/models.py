@@ -1,5 +1,3 @@
-from django.db import models
-
 from django.conf import settings
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import (
@@ -10,6 +8,7 @@ from django.contrib.postgres.search import (
     TrigramWordSimilarity,
 )
 from django.core.validators import MaxValueValidator, MinValueValidator
+from django.db import models
 from django.db.models import Avg, Count, F, Q
 from django.urls import reverse
 
@@ -163,7 +162,9 @@ class Review(models.Model):
         verbose_name_plural = "отзывы"
         constraints = [
             models.UniqueConstraint(fields=["product", "author"], name="one_review_per_author"),
-            models.CheckConstraint(condition=Q(rating__gte=1, rating__lte=5), name="review_rating_1_5"),
+            models.CheckConstraint(
+                condition=Q(rating__gte=1, rating__lte=5), name="review_rating_1_5"
+            ),
         ]
 
     def __str__(self):
