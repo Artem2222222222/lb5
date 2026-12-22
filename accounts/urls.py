@@ -5,8 +5,8 @@ from .views import SignUpView
 
 urlpatterns = [
     path("signup/", SignUpView.as_view(), name="signup"),
-    # LOGIN_REDIRECT_URL по умолчанию указывает на /accounts/profile/, которого нет.
-    # Пока настройка не задана, отправляем покупателя на витрину.
+    # Страховка на случай, если LOGIN_REDIRECT_URL не задан: по умолчанию Django
+    # отправляет после входа на /accounts/profile/, которого в проекте нет.
     path(
         "profile/",
         RedirectView.as_view(pattern_name="catalog:product_list", permanent=False),
