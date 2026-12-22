@@ -46,9 +46,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "django.contrib.postgres",
     "rest_framework",
+    "django_filters",
     "employees",
     "accounts",
+    "catalog",
 ]
 
 # На пользователя ссылаемся только через эту настройку или get_user_model().
