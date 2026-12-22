@@ -16,13 +16,24 @@ Including another URLconf
 """
 
 from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/", include("employees.urls")),
+    # Строка включена в части 8: раскомментировать, когда появится catalog/api.py.
+    # path("api/catalog/", include("catalog.api")),
+    path("accounts/", include("accounts.urls")),
+    path("accounts/", include("django.contrib.auth.urls")),
+    # Витрина — главная страница сайта, поэтому она стоит последней.
+    path("", include("catalog.urls")),
 ]
+
+# В разработке runserver сам раздаёт загруженные фото; в продакшене это делает nginx.
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 # Адреса панели отладки подключаются только когда активны dev-настройки.
 if "debug_toolbar" in settings.INSTALLED_APPS:
