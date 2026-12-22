@@ -32,6 +32,8 @@ class ProductListView(ListView):
         context["current_category"] = Category.objects.filter(slug=slug).first() if slug else None
         query = self.request.GET.get("q", "").strip()
         if query and not context["page_obj"].object_list:
+            # Подсказки нужны только тогда, когда точный поиск ничего не нашёл:
+            # иначе «похожие» товары дублировали бы выдачу и путали покупателя.
             context["suggestions"] = Product.objects.active().similar_to(query)[:5]
         # Меню категорий приходит из catalog.context_processors.categories, если процессор
         # подключён в настройках; иначе подставляем дерево прямо здесь.
